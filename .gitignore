@@ -1,0 +1,6 @@
+data/
+demo_data/
+__pycache__/
+*.db
+*.db-wal
+*.db-shm
