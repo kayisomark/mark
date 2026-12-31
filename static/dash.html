@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f4b">
+<title>La Cadie Dashboard</title>
+<link rel="manifest" href="dash.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="dash.css">
+</head>
+<body>
+
+<section id="login" class="login">
+  <div class="login-art">
+    <img src="img/basketball.jpg" alt="">
+    <div class="login-art-in">
+      <img src="img/logo-white.png" alt="La Cadie - Excite your senses naturally" class="login-logo">
+      <p>Aerobics, basketball and the football turf: every shilling, member and booking in one place.</p>
+    </div>
+  </div>
+  <div class="login-side">
+    <form class="login-card" id="loginForm" novalidate>
+      <img src="img/emblem.png" alt="" class="login-emb">
+      <h1 id="loginH">Director &amp; accountant</h1>
+      <p class="muted" id="loginP">Log in with your username and password.</p>
+      <div id="setupFields" hidden>
+        <div class="fld"><label for="sName">Your name</label><input id="sName" value="Director"></div>
+      </div>
+      <div class="fld"><label for="lu">Username</label><input id="lu" autocomplete="username" required></div>
+      <div class="fld"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required></div>
+      <div id="setupPin" hidden class="fld"><label for="sPin">PIN for the phone till (4 digits, optional)</label><input id="sPin" inputmode="numeric" maxlength="6"></div>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn primary wide" type="submit" id="loginBtn">Log in</button>
+      <p class="hint" id="demoHint" hidden>Practice copy · Director <b>boss</b> / <b>lacadie123</b> · Accountant <b>accounts</b> / <b>lacadie123</b></p>
+      <p class="hint">Attendants use the phone till: <a href="app.html">open the till</a></p>
+    </form>
+  </div>
+</section>
+
+<div id="shell" class="shell" hidden>
+  <aside class="side" id="side">
+    <div class="side-logo"><img src="img/logo-white.png" alt="La Cadie"></div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <button class="btn" id="installBtn" hidden style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Install on this device</button>
+      <a class="btn till" href="desk" style="margin-bottom:8px"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>Desk · QR check-in</a>
+      <a class="btn till" href="app.html"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg>Open the phone till</a>
+      <div class="side-user"><span id="meName"></span><button id="logout" class="linkish">Log out</button></div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="bar">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="bar-t"><h1 id="pageT">Overview</h1><p id="pageS"></p></div>
+      <div class="period" id="period"></div>
+      <button class="bell" id="bellBtn" aria-label="Alerts"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><em id="bellN" hidden></em></button>
+    </header>
+    <div class="custom" id="customRange" hidden><label>From <input type="date" id="cFrom"></label><label>To <input type="date" id="cTo"></label><button class="btn" id="cGo">Show</button></div>
+    <main id="page" class="page"></main>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden><div class="modal-in" id="modalIn" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="core.js"></script>
+<script src="accounts.js"></script>
+<script src="excel.js"></script>
+<script src="charts.js"></script>
+<script src="qr.js"></script>
+<script src="pdf.js"></script>
+<script src="card.js"></script>
+<script src="invoice.js"></script>
+<script src="wallet.js"></script>
+<script src="dash.js"></script>
+</body>
+</html>

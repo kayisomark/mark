@@ -1,0 +1,79 @@
+<title>La Cadie Sports System</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Launcher: photo hero with the brand, two doors (phone till / director's dashboard), the flow in three steps. */
+@font-face { font-family: 'Poppins'; src: url('fonts/Poppins-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('fonts/Poppins-Medium.ttf') format('truetype'); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('fonts/Poppins-Bold.ttf') format('truetype'); font-weight: 700 800; font-display: swap; }
+:root {
+  --navy: #0b1f4b; --lime: #8ac525; --lime-hi: #c9e24a; --teal: #2d7a73;
+  --bg: #eef2f7; --surface: #ffffff; --ink: #0b1b33; --muted: #4d5d75; --line: rgba(11, 27, 51, .12);
+  --f: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0a1224; --surface: #121c33; --ink: #edf2fa; --muted: #9eadc4; --line: rgba(255, 255, 255, .1); --teal: #4fb3a8; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0a1224; --surface: #121c33; --ink: #edf2fa; --muted: #9eadc4; --line: rgba(255, 255, 255, .1); --teal: #4fb3a8; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 40px; display: flex; flex-direction: column; gap: 18px; }
+.hero { position: relative; border-radius: 24px; overflow: hidden; background: var(--navy); color: #fff; }
+.hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(11, 31, 75, .96), rgba(11, 31, 75, .55)); }
+.hero-in { position: relative; z-index: 1; padding: 30px 28px; }
+.hero-in .logo { width: 260px; max-width: 100%; }
+.hero h1 { margin: 16px 0 6px; font-size: clamp(26px, 4.5vw, 40px); line-height: 1.12; text-wrap: balance; max-width: 22ch; }
+.hero p { margin: 0; color: #dbe5f5; max-width: 60ch; }
+.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 720px) { .doors { grid-template-columns: 1fr; } }
+.door { display: grid; grid-template-rows: 150px auto; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; text-decoration: none; color: var(--ink); box-shadow: 0 6px 22px rgba(11, 27, 51, .07); transition: transform .15s; }
+.door:hover, .door:focus-visible { transform: translateY(-3px); }
+.door:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.door .pic { position: relative; background: var(--navy); }
+.door .pic img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+.door .pic span { position: absolute; left: 16px; bottom: 12px; background: var(--lime); color: #0b1f4b; font-weight: 700; font-size: 12.5px; border-radius: 20px; padding: 3px 12px; }
+.door .txt { padding: 16px 18px 18px; }
+.door h2 { margin: 0; font-size: 21px; }
+.door p { margin: 4px 0 10px; color: var(--muted); font-size: 14px; }
+.cred + .cred { margin-left: 6px; }
+.cred { display: inline-block; margin-top: 4px; background: color-mix(in srgb, var(--teal) 14%, transparent); color: var(--teal); border-radius: 10px; padding: 4px 10px; font-size: 13px; font-weight: 600; }
+.go { display: block; margin-top: 12px; font-weight: 700; color: var(--ink); }
+.flow { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+.flow h3 { margin: 0 0 12px; font-size: 17px; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 720px) { .steps { grid-template-columns: 1fr; } }
+.step { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; }
+.step b.n { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 14px; }
+.step strong { display: block; font-size: 14.5px; }
+.step span { color: var(--muted); font-size: 13.5px; }
+.note { color: var(--muted); font-size: 13px; margin: 0; }
+</style>
+
+<div class="wrap">
+  <section class="hero">
+    <img class="bg" src="img/turf.jpg" alt="">
+    <div class="hero-in">
+      <img class="logo" src="img/logo-white.png" alt="La Cadie - Excite your senses naturally">
+      <h1>One phone till for aerobics, basketball, the turf and venue hire</h1>
+      <p>The attendant records every payment, member check-in, turf timer and expense on a phone. The director watches the money, profit and alerts on the dashboard.</p>
+    </div>
+  </section>
+
+  <section class="doors">
+    <a class="door" href="app.html">
+      <div class="pic"><img src="img/aerobics_sm.jpg" alt=""><span>Attendant</span></div>
+      <div class="txt"><h2>Phone till</h2><p>Sell, check in members, start Football Turf timers from a chosen start time, book slots, record expenses by code.</p><span class="cred">PIN 1234 (Grace) · 9999 (Director)</span><span class="go">Open the till →</span></div>
+    </a>
+    <a class="door" href="dash.html">
+      <div class="pic"><img src="img/basketball_sm.jpg" alt=""><span>Director &amp; accountant</span></div>
+      <div class="txt"><h2>Dashboard</h2><p>Net profit, chart of accounts, expenses by category, bookings, journal entries, corrections, reports, import from Excel.</p><span class="cred">Director boss · lacadie123</span><span class="cred">Accountant accounts · lacadie123</span><span class="go">Open the dashboard →</span></div>
+    </a>
+  </section>
+
+  <section class="flow">
+    <h3>How a day flows</h3>
+    <div class="steps">
+      <div class="step"><b class="n">1</b><div><strong>Attendant sells on the phone</strong><span>Football Turf, Basketball Court, Aerobics Classes and Events &amp; Venue Hire: daily or member, 31-day packages, turf by day/evening with a start time.</span></div></div>
+      <div class="step"><b class="n">2</b><div><strong>Timers and approvals</strong><span>Turf turns amber 5 minutes before the end, red at time up. Discounts wait for the director.</span></div></div>
+      <div class="step"><b class="n">3</b><div><strong>Director and accountant see it live</strong><span>Chart of accounts, account expense report, net profit, and the end of day PDF sent to the owners on WhatsApp.</span></div></div>
+    </div>
+  </section>
+  <p class="note">This is the practice copy with about three months of example data, kept in this browser only. Sell something on the till, then open the dashboard to see it arrive. The installed version runs on the La Cadie computer and phones over the WiFi.</p>
+</div>
